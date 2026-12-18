@@ -1,33 +1,35 @@
-#ifndef PRIORITYQUEUE_H
-#define PRIORITYQUEUE_H
+
+#ifndef PRIORITY_QUEUE_H
+#define PRIORITY_QUEUE_H
 
 #include "Emergency.h"
 #include <queue>
+#include <vector>
 
-struct CompareEmergency {
-    bool operator()(const Emergency& a,
-                    const Emergency& b) const {
+struct EmergencyComparator {
+    bool operator()(
+        const Emergency &a,
+        const Emergency &b
+    ) const {
+        if (a.severity == b.severity) {
+            return a.id > b.id;
+        }
+
         return a.severity < b.severity;
     }
 };
 
-class EmergencyPriorityQueue {
+class PriorityManager {
 private:
-    priority_queue<Emergency,
-                   vector<Emergency>,
-                   CompareEmergency> pq;
+    priority_queue<
+        Emergency,
+        vector<Emergency>,
+        EmergencyComparator
+    > pq;
 
 public:
-    void push(Emergency e) {
+    void addEmergency(Emergency e) {
         pq.push(e);
-    }
-
-    Emergency top() {
-        return pq.top();
-    }
-
-    void pop() {
-        if (!pq.empty()) pq.pop();
     }
 
     bool empty() {
@@ -36,6 +38,12 @@ public:
 
     int size() {
         return static_cast<int>(pq.size());
+    }
+
+    Emergency getNextEmergency() {
+        Emergency e = pq.top();
+        pq.pop();
+        return e;
     }
 };
 

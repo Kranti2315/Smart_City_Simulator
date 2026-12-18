@@ -1,8 +1,9 @@
+
 #ifndef EMERGENCY_H
 #define EMERGENCY_H
 
 #include <string>
-
+#include <vector>
 using namespace std;
 
 struct Emergency {
@@ -11,11 +12,17 @@ struct Emergency {
     string location;
     int severity;
     string status;
-    int vehicleId;
+    int assignedVehicle;
+    vector<string> route;
 
-    Emergency(int i, string t, string l, int s)
-        : id(i), type(t), location(l),
-          severity(s), status("Pending"), vehicleId(-1) {}
+    Emergency(int i, string t, string loc, int s) {
+        id = i;
+        type = t;
+        location = loc;
+        severity = s;
+        status = "Pending";
+        assignedVehicle = -1;
+    }
 };
 
 #endif

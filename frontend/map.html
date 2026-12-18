@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Map | Smart City 360</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body data-page="map">
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <a href="index.html" class="brand">
+            <div class="brand-icon">S</div>
+            <span>SMART CITY <b>360</b></span>
+        </a>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link"><span>▦</span> Dashboard</a>
+            <a href="emergency.html" class="nav-link"><span>⚠</span> Emergencies</a>
+            <a href="vehicles.html" class="nav-link"><span>🚑</span> Vehicles</a>
+            <a href="map.html" class="nav-link active"><span>◎</span> City Map</a>
+        </nav>
+
+        <div class="sidebar-label">SYSTEM</div>
+        <div class="sidebar-system"><span class="status-dot"></span> Simulation Active</div>
+
+        <div class="sidebar-bottom">
+            <div class="profile-avatar">SC</div>
+            <div><strong>Command Center</strong><small>Administrator</small></div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">SMART CITY / GEO INTELLIGENCE</div>
+                <h2>City Operations Map</h2>
+            </div>
+            <span class="simulation-badge">● SIMULATED MAP</span>
+        </header>
+
+        <section class="welcome-section">
+            <div>
+                <h1>Smart City Network</h1>
+                <p>Explore emergency locations and response unit positions.</p>
+            </div>
+        </section>
+
+        <section class="map-layout">
+
+            <div class="panel map-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Pune City Network</h3>
+                        <p>Simulated city locations and road connections</p>
+                    </div>
+                    <span class="live-label">● DEMO</span>
+                </div>
+
+                <div id="cityMap"></div>
+
+                <div class="map-legend">
+                    <span>📍 City Locations</span>
+                    <span>🚑 Ambulance</span>
+                    <span>🚒 Fire Brigade</span>
+                    <span>🚓 Police</span>
+                    <span>🚨 Emergency</span>
+                </div>
+            </div>
+
+            <div class="panel map-side-panel">
+                <h3>City Network</h3>
+                <p class="muted">Available simulated locations</p>
+
+                <div id="locationList" class="location-list"></div>
+
+                <div class="priority-info">
+                    <strong>Shortest Path Engine</strong>
+                    <p>Road distances are processed through Dijkstra's shortest path algorithm in the C++ backend once API integration is enabled.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h3>Active Incidents</h3>
+                    <p>Pending and dispatched emergency locations.</p>
+                </div>
+            </div>
+
+            <div id="mapEmergencyList"></div>
+        </section>
+
+        <footer class="main-footer">SMART CITY 360 · GEO INTELLIGENCE</footer>
+
+    </main>
+</div>
+
+</body>
+</html>

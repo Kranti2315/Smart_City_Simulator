@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicles | Smart City 360</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body data-page="vehicles">
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <a href="index.html" class="brand">
+            <div class="brand-icon">S</div>
+            <span>SMART CITY <b>360</b></span>
+        </a>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link"><span>▦</span> Dashboard</a>
+            <a href="emergency.html" class="nav-link"><span>⚠</span> Emergencies</a>
+            <a href="vehicles.html" class="nav-link active"><span>🚑</span> Vehicles</a>
+            <a href="map.html" class="nav-link"><span>◎</span> City Map</a>
+        </nav>
+
+        <div class="sidebar-label">SYSTEM</div>
+        <div class="sidebar-system"><span class="status-dot"></span> Simulation Active</div>
+
+        <div class="sidebar-bottom">
+            <div class="profile-avatar">SC</div>
+            <div><strong>Command Center</strong><small>Administrator</small></div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">SMART CITY / FLEET</div>
+                <h2>Vehicle Management</h2>
+            </div>
+            <span class="simulation-badge">● DEMO MODE</span>
+        </header>
+
+        <section class="welcome-section">
+            <div>
+                <h1>Emergency Response Fleet</h1>
+                <p>Monitor vehicle availability and dispatch readiness.</p>
+            </div>
+        </section>
+
+        <section class="stats-grid vehicle-stats">
+            <div class="stat-card blue-card">
+                <div class="stat-top"><span>Total Fleet</span><span>🚘</span></div>
+                <h2 id="totalVehicles">0</h2>
+                <small>Registered response vehicles</small>
+            </div>
+
+            <div class="stat-card green-card">
+                <div class="stat-top"><span>Available</span><span>✓</span></div>
+                <h2 id="freeVehicles">0</h2>
+                <small>Ready for dispatch</small>
+            </div>
+
+            <div class="stat-card red-card">
+                <div class="stat-top"><span>Dispatched</span><span>🚨</span></div>
+                <h2 id="busyVehicles">0</h2>
+                <small>Currently assigned</small>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h3>Response Units</h3>
+                    <p>Fleet inventory and current availability.</p>
+                </div>
+
+                <select id="vehicleFilter" class="filter-select">
+                    <option value="All">All Vehicles</option>
+                    <option value="Ambulance">Ambulances</option>
+                    <option value="Fire Brigade">Fire Brigades</option>
+                    <option value="Police">Police</option>
+                </select>
+            </div>
+
+            <div id="vehicleGrid" class="vehicle-grid"></div>
+        </section>
+
+        <footer class="main-footer">SMART CITY 360 · VEHICLE OPERATIONS</footer>
+
+    </main>
+</div>
+
+</body>
+</html>

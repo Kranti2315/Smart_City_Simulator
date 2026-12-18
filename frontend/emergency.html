@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergencies | Smart City 360</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body data-page="emergency">
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <a href="index.html" class="brand">
+            <div class="brand-icon">S</div>
+            <span>SMART CITY <b>360</b></span>
+        </a>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link"><span>▦</span> Dashboard</a>
+            <a href="emergency.html" class="nav-link active"><span>⚠</span> Emergencies</a>
+            <a href="vehicles.html" class="nav-link"><span>🚑</span> Vehicles</a>
+            <a href="map.html" class="nav-link"><span>◎</span> City Map</a>
+        </nav>
+
+        <div class="sidebar-label">SYSTEM</div>
+        <div class="sidebar-system"><span class="status-dot"></span> Simulation Active</div>
+
+        <div class="sidebar-bottom">
+            <div class="profile-avatar">SC</div>
+            <div><strong>Command Center</strong><small>Administrator</small></div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">SMART CITY / EMERGENCIES</div>
+                <h2>Emergency Management</h2>
+            </div>
+            <span class="simulation-badge">● DEMO MODE</span>
+        </header>
+
+        <section class="welcome-section">
+            <div>
+                <h1>Emergency Control Center</h1>
+                <p>Register, prioritize and dispatch emergency requests.</p>
+            </div>
+            <span class="live-label">● SIMULATED OPERATIONS</span>
+        </section>
+
+        <section class="emergency-layout">
+
+            <div class="panel form-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Register New Emergency</h3>
+                        <p>Enter the incident information below.</p>
+                    </div>
+                    <span class="stat-icon">⚠</span>
+                </div>
+
+                <form id="emergencyForm">
+
+                    <div class="form-group">
+                        <label for="emergencyType">Emergency Type</label>
+                        <select id="emergencyType" required>
+                            <option value="">Select emergency type</option>
+                            <option value="Medical">Medical Emergency</option>
+                            <option value="Fire">Fire Incident</option>
+                            <option value="Accident">Road Accident</option>
+                            <option value="Crime">Crime / Security</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emergencyLocation">Incident Location</label>
+                        <select id="emergencyLocation" required>
+                            <option value="">Select city location</option>
+                            <option>Shivajinagar</option>
+                            <option>Deccan</option>
+                            <option>Kothrud</option>
+                            <option>Aundh</option>
+                            <option>Swargate</option>
+                            <option>Baner</option>
+                            <option>Hinjewadi</option>
+                            <option>Hadapsar</option>
+                            <option>Kharadi</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="severity">Emergency Severity</label>
+                        <select id="severity" required>
+                            <option value="">Select severity</option>
+                            <option value="5">Critical - Immediate Response</option>
+                            <option value="4">High - Urgent</option>
+                            <option value="3">Medium - Moderate</option>
+                            <option value="2">Low - Non-critical</option>
+                            <option value="1">Minor - Routine</option>
+                        </select>
+                    </div>
+
+                    <div class="priority-info">
+                        <strong>⚡ Priority Engine</strong>
+                        <p>Higher severity emergencies receive higher priority in the DSA priority queue.</p>
+                    </div>
+
+                    <button type="submit" class="btn-primary full-width">
+                        + Register Emergency
+                    </button>
+
+                    <div id="formMessage" class="form-message"></div>
+
+                </form>
+            </div>
+
+            <div class="panel instructions-panel">
+                <h3>Response Workflow</h3>
+                <p class="muted">How the system processes an incident.</p>
+
+                <div class="workflow">
+                    <div class="workflow-step">
+                        <span>01</span>
+                        <div><strong>Emergency Reported</strong><small>Incident information is registered.</small></div>
+                    </div>
+                    <div class="workflow-step">
+                        <span>02</span>
+                        <div><strong>Priority Assessment</strong><small>Severity determines processing priority.</small></div>
+                    </div>
+                    <div class="workflow-step">
+                        <span>03</span>
+                        <div><strong>Vehicle Allocation</strong><small>Find a suitable available response unit.</small></div>
+                    </div>
+                    <div class="workflow-step">
+                        <span>04</span>
+                        <div><strong>Shortest Route</strong><small>Dijkstra calculates the optimal path.</small></div>
+                    </div>
+                    <div class="workflow-step">
+                        <span>05</span>
+                        <div><strong>Rescue Completed</strong><small>Update the incident status.</small></div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h3>Emergency Records</h3>
+                    <p>Manage all registered incidents.</p>
+                </div>
+                <select id="emergencyFilter" class="filter-select">
+                    <option value="All">All Emergencies</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Dispatched">Dispatched</option>
+                    <option value="Completed">Completed</option>
+                </select>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>TYPE</th>
+                            <th>LOCATION</th>
+                            <th>SEVERITY</th>
+                            <th>STATUS</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody id="emergencyTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="main-footer">SMART CITY 360 · EMERGENCY MANAGEMENT</footer>
+
+    </main>
+</div>
+
+</body>
+</html>
